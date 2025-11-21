@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "name": "Casual Wear",
+    "category": "Men",
+    "price": 299.99,
+    "image": "casual.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Formal Wear",
+    "category": "Men",
+    "price": 499.99,
+    "image": "formal.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Jeans",
+    "category": "Men",
+    "price": 949.99,
+    "image": "jeans.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Shorts",
+    "category": "Men",
+    "price": 199.99,
+    "image": "shorts.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Track Pants",
+    "category": "Men",
+    "price": 349.99,
+    "image": "trackpants.jpg"
+  },
+  {
+    "id": 6,
+    "name": "T-Shirt",
+    "category": "Men",
+    "price": 249.99,
+    "image": "tshirt.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Dress",
+    "category": "Women",
+    "price": 599.99,
+    "image": "dress.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Saree Wear",
+    "category": "Women",
+    "price": 799.99,
+    "image": "sareewear.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Western Wear",
+    "category": "Women",
+    "price": 399.99,
+    "image": "westernwear.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Ethnic Wear",
+    "category": "Women",
+    "price": 499.99,
+    "image": "ethnicwear.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Baby Dress",
+    "category": "Kids",
+    "price": 199.99,
+    "image": "babydress.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Child Boy Wear",
+    "category": "Kids",
+    "price": 299.99,
+    "image": "childboy.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Child Dress",
+    "category": "Kids",
+    "price": 249.99,
+    "image": "childshirt.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Kids Wear",
+    "category": "Kids",
+    "price": 349.99,
+    "image": "kidswear.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Sunscreen",
+    "category": "Beauty",
+    "price": 299.99,
+    "image": "sunscreen.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Lip Balm",
+    "category": "Beauty",
+    "price": 149.99,
+    "image": "lipbalm.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Perfume",
+    "category": "Beauty",
+    "price": 799.99,
+    "image": "perfume.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Shampoo",
+    "category": "Beauty",
+    "price": 349.99,
+    "image": "shampoo.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Formal Shoes",
+    "category": "Footwear",
+    "price": 799.99,
+    "image": "formalshoes.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Running Shoes",
+    "category": "Footwear",
+    "price": 599.99,
+    "image": "runningshoes.jpg"
+  },
+  {
+    "id": 21,
+    "name": "High Heels",
+    "category": "Footwear",
+    "price": 699.99,
+    "image": "footheels.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Women's Footwear",
+    "category": "Footwear",
+    "price": 499.99,
+    "image": "footwearwomens.jpg"
+  }
+]
