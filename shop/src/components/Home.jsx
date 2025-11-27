@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Home.css";
-import { FaBars, FaSearch, FaTimes } from "react-icons/fa";
+import { FaBars, FaSearch, FaTimes, FaSignOutAlt, FaHome, FaUser, FaShoppingBag, FaBaby, FaSpa, FaShoePrints } from "react-icons/fa";
 import { useCart } from "./useCartHook";
 import Footer from "./Footer";
 import { getAllProducts } from "../services/productService";
@@ -10,7 +10,7 @@ import { getImageUrl } from "../services/imageUrl";
 export default function Home() {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { cart, wishlist, searchQuery, setSearchQuery } = useCart();
+  const { cart, wishlist, searchQuery, setSearchQuery, clearCart } = useCart();
 
   const [products, setProducts] = useState([]);
   const logoImage = getImageUrl("logo.jpg");
@@ -30,6 +30,14 @@ export default function Home() {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) element.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    clearCart();
+    navigate("/login");
+    setIsMenuOpen(false);
   };
 
   const handleProductClick = (product) => {
@@ -119,12 +127,39 @@ export default function Home() {
           </button>
 
           <div className={`side-menu ${isMenuOpen ? "open" : ""}`}>
-            <div onClick={() => scrollToSection("mens-section")}>Men</div>
-            <div onClick={() => scrollToSection("womens-section")}>Women</div>
-            <div onClick={() => scrollToSection("kids-section")}>Kids</div>
-            <div onClick={() => scrollToSection("beauty-section")}>Beauty</div>
-            <div onClick={() => scrollToSection("footwear-section")}>
-              Footwear
+            <div className="menu-header">
+              <h3>Categories</h3>
+              <FaTimes
+                className="close-menu"
+                onClick={() => setIsMenuOpen(false)}
+              />
+            </div>
+            <div className="menu-items-container">
+              <div className="menu-item" onClick={() => { navigate("/men"); setIsMenuOpen(false); }}>
+                <FaUser className="menu-icon" />
+                <span>Men</span>
+              </div>
+              <div className="menu-item" onClick={() => { navigate("/women"); setIsMenuOpen(false); }}>
+                <FaUser className="menu-icon" />
+                <span>Women</span>
+              </div>
+              <div className="menu-item" onClick={() => { navigate("/kids"); setIsMenuOpen(false); }}>
+                <FaBaby className="menu-icon" />
+                <span>Kids</span>
+              </div>
+              <div className="menu-item" onClick={() => { navigate("/beauty"); setIsMenuOpen(false); }}>
+                <FaSpa className="menu-icon" />
+                <span>Beauty</span>
+              </div>
+              <div className="menu-item" onClick={() => { navigate("/footwear"); setIsMenuOpen(false); }}>
+                <FaShoePrints className="menu-icon" />
+                <span>Footwear</span>
+              </div>
+              <div className="menu-divider"></div>
+              <div className="menu-item logout" onClick={() => { navigate("/"); setIsMenuOpen(false); }}>
+                <FaSignOutAlt className="menu-icon" />
+                <span>Logout</span>
+              </div>
             </div>
           </div>
 

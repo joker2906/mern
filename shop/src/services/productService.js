@@ -1,60 +1,57 @@
 import api from "./api";
-const BASE_URL = (import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000");
+
+const BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
 const IMAGE_BASE = `${BASE_URL}/images/`;
-// Try to infer a category if backend did not send one
+
+// Helper function to infer category
 const inferCategory = (product) => {
   const text = `${product.name || ""} ${product.description || ""}`.toLowerCase();
-  // Footwear FIRST: anything clearly about footwear (men or women)
-  if (
-    text.includes("shoes") ||
-    text.includes("heels") ||
-    text.includes("footwear") ||
-    text.includes("women's footwear")
-  ) {
-    return "Footwear"
+  
+  if (text.includes("shoes") || text.includes("heels") || text.includes("footwear")) {
+    return "Footwear";
   }
-  // Women: clothing keywords for women/
-  if (
-    text.includes("women") ||
-    text.includes("saree wear") ||
-    text.includes("western wear") ||
-    text.includes("ethnic wear")
-  ) {
+  if (text.includes("women") || text.includes("saree") || text.includes("western") || text.includes("ethnic")) {
     return "Women";
   }
-  // Men
   if (text.includes("men")) {
     return "Men";
   }
-
-  // Kids
   if (text.includes("kids") || text.includes("child") || text.includes("baby")) {
     return "Kids";
   }
-
-  // Beauty
-  if (
-    text.includes("sunscreen") ||
-    text.includes("lip balm") ||
-    text.includes("perfume") ||
-    text.includes("shampoo")
-  ) {
+  if (text.includes("sunscreen") || text.includes("lip balm") || text.includes("perfume") || text.includes("shampoo")) {
     return "Beauty";
   }
-
-  return product.category || "";
+  return product.category || "Other";
 };
 
 export const getAllProducts = async () => {
-  const res = await api.get("/products");
-  console.log("PRODUCTS FROM BACKEND:", res.data);
-  return res.data.map((p) => {
-    const category = inferCategory(p);
-    const imageFile = p.name === "Formal Shoes" ? "fromalshoes.jpg" : p.image;
-    return {
+  try {
+    console.log("Fetching products from:", `${api.defaults.baseURL}/products`);
+    const res = await api.get("/products");
+    console.log("API Response:", res);
+    
+    if (!res.data) {
+      console.error("No data received from API");
+      return [];
+    }
+
+    const products = Array.isArray(res.data) ? res.data : [];
+    console.log(`Found ${products.length} products`);
+    
+    return products.map((p) => ({
       ...p,
-      category,
-      imageUrl: IMAGE_BASE + imageFile,
-    };
-  });
+      category: inferCategory(p),
+      imageUrl: p.image ? `${IMAGE_BASE}${p.image}` : ''
+    }));
+    
+  } catch (error) {
+    console.error("Error fetching products:", {
+      message: error.message,
+      response: error.response?.data,
+      status: error.response?.status,
+      url: error.config?.url
+    });
+    return []; // Return empty array on error
+  }
 };
